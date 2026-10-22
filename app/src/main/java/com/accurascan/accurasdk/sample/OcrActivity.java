@@ -18,6 +18,8 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.Nullable;
+import androidx.core.view.WindowCompat;
+import androidx.core.view.WindowInsetsControllerCompat;
 
 import com.accurascan.accurasdk.sample.adapter.BarCodeFormatListAdapter;
 import com.accurascan.ocr.mrz.CameraView;
@@ -87,6 +89,9 @@ public class OcrActivity extends SensorsActivity implements OcrCallback {
             setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE);
         }
         super.onCreate(savedInstanceState);
+        setTheme(R.style.AppThemeActionBar);
+        WindowInsetsControllerCompat controller = WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView());
+        controller.setAppearanceLightStatusBars(true);
         requestWindowFeature(Window.FEATURE_NO_TITLE); // Hide the window title.
         setContentView(R.layout.ocr_activity);
         AccuraLog.loge(TAG, "Start Camera Activity");
@@ -224,6 +229,13 @@ public class OcrActivity extends SensorsActivity implements OcrCallback {
         if (recogType == RecogType.BARCODE) btn_barcode_selection.setVisibility(View.VISIBLE);
         else btn_barcode_selection.setVisibility(View.GONE);
         //</editor-fold>
+
+        if (cameraView != null) {
+            // if dev want to change the position of center box(ex. R.id.border_frame of demo app)
+            // then make sure to set that view using below function
+            // make sure before call this function view draw successfully on layout.
+            cameraView.setBoxView(borderFrame);
+        }
     }
 
     /**

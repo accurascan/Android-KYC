@@ -29,10 +29,13 @@ import android.view.WindowManager;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.activity.OnBackPressedCallback;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.app.ActivityCompat;
+import androidx.core.view.WindowCompat;
+import androidx.core.view.WindowInsetsControllerCompat;
 import androidx.core.widget.NestedScrollView;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -204,7 +207,17 @@ public class MainActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
+        WindowInsetsControllerCompat controller = WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView());
+        controller.setAppearanceLightStatusBars(true);
 
+        getOnBackPressedDispatcher().addCallback(this,
+                new OnBackPressedCallback(true) {
+                    @Override
+                    public void handleOnBackPressed() {
+
+                        handleBackEvent();
+                    }
+                });
         SharedPreferences sharedPreferences = PreferenceManager.getDefaultSharedPreferences(this);
         keyLicenseFile = sharedPreferences.getString(DownloadUtils.LICENSE_PATH, "");
         cardParams = sharedPreferences.getString(DownloadUtils.CARD_PARAMS, "");
@@ -536,10 +549,9 @@ public class MainActivity extends AppCompatActivity {
         MainActivity.this.rvCards.setVisibility(View.VISIBLE);
     }
 
-    @Override
-    public void onBackPressed() {
+    public void handleBackEvent() {
         if (MainActivity.this.rvCards.getVisibility() == View.INVISIBLE) {
-            super.onBackPressed();
+            finish();
         } else {
             selectedPosition = -1;
             MainActivity.this.lout_country.setVisibility(View.VISIBLE);

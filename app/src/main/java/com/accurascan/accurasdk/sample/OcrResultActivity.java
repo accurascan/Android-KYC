@@ -17,7 +17,10 @@ import android.widget.TableLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.activity.OnBackPressedCallback;
 import androidx.annotation.Nullable;
+import androidx.core.view.WindowCompat;
+import androidx.core.view.WindowInsetsControllerCompat;
 
 import com.accurascan.accurasdk.sample.download.DownloadUtils;
 import com.accurascan.facedetection.LivenessCustomization;
@@ -75,6 +78,9 @@ public class OcrResultActivity extends BaseActivity implements FaceCallback {
 
         Log.e("TAG", "onCreate: " + faceLicense + "," + faceParams);
 
+
+        WindowInsetsControllerCompat controller = WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView());
+        controller.setAppearanceLightStatusBars(true);
         initUI();
         RecogType recogType = RecogType.detachFrom(getIntent());
 
@@ -194,6 +200,16 @@ public class OcrResultActivity extends BaseActivity implements FaceCallback {
     }
 
     private void initUI() {
+
+        getOnBackPressedDispatcher().addCallback(this,
+                new OnBackPressedCallback(true) {
+                    @Override
+                    public void handleOnBackPressed() {
+
+                        handleBackEvent();
+                    }
+                });
+
         //initialize the UI
         ivUserProfile = findViewById(R.id.ivUserProfile);
         ivUserProfile2 = findViewById(R.id.ivUserProfile2);
@@ -710,8 +726,7 @@ public class OcrResultActivity extends BaseActivity implements FaceCallback {
         Runtime.getRuntime().gc();
     }
 
-    @Override
-    public void onBackPressed() {
+    public void handleBackEvent() {
 
         //<editor-fold desc="To resolve memory leak">
         if ((RecogType.detachFrom(getIntent()) == RecogType.OCR || RecogType.detachFrom(getIntent()) == RecogType.DL_PLATE) && OcrData.getOcrResult() != null) {
