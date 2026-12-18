@@ -36,7 +36,7 @@ android {
     }
     packagingOptions {
         jniLibs {
-            pickFirsts += ['lib/*/libopencv_java4.so', 'lib/*/libc++_shared.so', 'lib/arm64-v8a/libcrypto.so', 'lib/arm64-v8a/libssl.so', 'lib/armeabi-v7a/libcrypto.so', 'lib/armeabi-v7a/libssl.so', 'lib/x86/libcrypto.so', 'lib/x86/libssl.so', 'lib/x86_64/libcrypto.so', 'lib/x86_64/libssl.so']
+            pickFirsts += ['lib/*/libopencv_java4.so', 'lib/*/libc++_shared.so', 'lib/*/libcrypto.so', 'lib/*/libssl.so']
         }
     }
     splits {
@@ -66,9 +66,9 @@ dependencies {
     implementation 'com.github.bumptech.glide:glide:5.0.5'
     annotationProcessor 'com.github.bumptech.glide:compiler:5.0.5'
     // For Accura OCR SDK
-    implementation 'com.github.accurascan:AccuraOCR:6.2.8'
+    implementation 'com.github.accurascan:AccuraOCR:6.2.10'
     // For Accura Face match
-    implementation 'com.github.accurascan:AccuraFaceMatch:4.0.0'
+    implementation 'com.github.accurascan:AccuraFaceMatch:4.0.4'
     // for liveness
-    implementation 'com.github.accurascan:Liveness-Android:3.7.0'
+    implementation 'com.github.accurascan:Liveness-Android:3.7.2'
 }

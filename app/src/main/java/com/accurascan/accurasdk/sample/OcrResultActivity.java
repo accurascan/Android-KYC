@@ -4,6 +4,8 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.ActivityInfo;
 import android.graphics.Bitmap;
+import android.graphics.Color;
+import android.graphics.Typeface;
 import android.os.Bundle;
 import android.os.Handler;
 import android.preference.PreferenceManager;
@@ -19,8 +21,6 @@ import android.widget.Toast;
 
 import androidx.activity.OnBackPressedCallback;
 import androidx.annotation.Nullable;
-import androidx.core.view.WindowCompat;
-import androidx.core.view.WindowInsetsControllerCompat;
 
 import com.accurascan.accurasdk.sample.download.DownloadUtils;
 import com.accurascan.facedetection.LivenessCustomization;
@@ -62,6 +62,7 @@ public class OcrResultActivity extends BaseActivity implements FaceCallback {
     private boolean isFaceMatch = false, isLiveness = false;
     private String faceParams;
     private String faceLicense;
+    private View btnBiometric;
 
     protected void onCreate(Bundle savedInstanceState) {
         if (getIntent().getIntExtra("app_orientation", 1) != 0) {
@@ -76,11 +77,6 @@ public class OcrResultActivity extends BaseActivity implements FaceCallback {
         faceParams = sharedPreferences.getString(DownloadUtils.FACE_PARAMS, "");
         faceLicense = sharedPreferences.getString(DownloadUtils.FM_LICENSE_PATH, "");
 
-        Log.e("TAG", "onCreate: " + faceLicense + "," + faceParams);
-
-
-        WindowInsetsControllerCompat controller = WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView());
-        controller.setAppearanceLightStatusBars(true);
         initUI();
         RecogType recogType = RecogType.detachFrom(getIntent());
 
@@ -211,6 +207,7 @@ public class OcrResultActivity extends BaseActivity implements FaceCallback {
                 });
 
         //initialize the UI
+        btnBiometric = findViewById(R.id.btn_fm);
         ivUserProfile = findViewById(R.id.ivUserProfile);
         ivUserProfile2 = findViewById(R.id.ivUserProfile2);
         loutFaceImageContainer = findViewById(R.id.lyt_face_image_container);
@@ -245,6 +242,7 @@ public class OcrResultActivity extends BaseActivity implements FaceCallback {
         ly_bank_container = findViewById(R.id.ly_bank_container);
         ly_barcode_container = findViewById(R.id.barcode_lout);
 
+        btnBiometric.setVisibility(View.GONE);
         tvFaceMatchScore.setVisibility(View.GONE);
         tvLivenessScore.setVisibility(View.GONE);
         ly_security_container.setVisibility(View.GONE);
@@ -619,6 +617,8 @@ public class OcrResultActivity extends BaseActivity implements FaceCallback {
         if (face1 != null) {
             Glide.with(this).load(face1).centerCrop().into(ivUserProfile);
             ivUserProfile.setVisibility(View.VISIBLE);
+            ly_auth_container.setVisibility(View.GONE);
+            btnBiometric.setVisibility(View.VISIBLE);
         } else {
             loutFaceImageContainer.setVisibility(View.GONE);
             ly_auth_container.setVisibility(View.GONE);
@@ -649,7 +649,7 @@ public class OcrResultActivity extends BaseActivity implements FaceCallback {
                                 if (face2 != null) {
                                     faceHelper.setMatchImage(face2);
                                 }
-                                setLivenessData(result.getLivenessResult().getLivenessScore() * 100 + "");
+                                setLivenessData(result.getLivenessResult().getLivenessScore());
                             }
                         }
                     }
@@ -666,7 +666,7 @@ public class OcrResultActivity extends BaseActivity implements FaceCallback {
 //            showProgressDialog();
             Runnable runnable = new Runnable() {
                 public void run() {
-                    setLivenessData("0.00");
+                    setLivenessData(0);
                     if (faceHelper!=null && face1 != null) {
                         faceHelper.setInputImage(face1.copy(Bitmap.Config.ARGB_8888, false));
                     }
@@ -683,10 +683,18 @@ public class OcrResultActivity extends BaseActivity implements FaceCallback {
 
     //method for setting liveness data
     //parameter to pass : livenessScore
-    private void setLivenessData(String livenessScore) {
-        tvLivenessScore.setText(String.format("%s %%", livenessScore.length() > 5 ? livenessScore.substring(0, 5) : livenessScore));
+    private void setLivenessData(double liveness_score) {
+        ly_auth_container.setVisibility(View.VISIBLE);
         tvLivenessScore.setVisibility(View.VISIBLE);
         tvFaceMatchScore.setVisibility(View.VISIBLE);
+        tvLivenessScore.setTypeface(Typeface.DEFAULT_BOLD);
+        if(liveness_score >= 55.0){
+            tvLivenessScore.setText("Pass");
+            tvLivenessScore.setTextColor(Color.parseColor("#228B22"));
+        }else{
+            tvLivenessScore.setText("Fail");
+            tvLivenessScore.setTextColor(Color.parseColor("#d32d38"));
+        }
     }
 
     @Override
@@ -777,9 +785,6 @@ public class OcrResultActivity extends BaseActivity implements FaceCallback {
 
     public void onCLickFaceMatch(View view) {
         if (view.getId() == R.id.btn_fm) {
-            isFaceMatch = true;
-            isLiveness = false;
-        } else if (view.getId() == R.id.btn_liveness) {
             isFaceMatch = false;
             isLiveness = true;
         }
@@ -810,13 +815,12 @@ public class OcrResultActivity extends BaseActivity implements FaceCallback {
         livenessCustomization.feedbackBackGroundColor = getResources().getColor(R.color.livenessfeedbackBg);
         livenessCustomization.feedbackTextColor = getResources().getColor(R.color.livenessfeedbackText);
         livenessCustomization.feedbackTextSize = 18;
+        livenessCustomization.feedBackTopMessage = "Keep Face In Frame \n Face Must Be Near To Camera ";
         livenessCustomization.feedBackframeMessage = "Frame Your Face";
         livenessCustomization.feedBackAwayMessage = "Move Phone Away";
-        livenessCustomization.feedBackOpenEyesMessage = "Keep Your Eyes Open";
         livenessCustomization.feedBackCloserMessage = "Move Phone Closer";
         livenessCustomization.feedBackCenterMessage = "Move Phone Center";
         livenessCustomization.feedBackMultipleFaceMessage = "Multiple Face Detected";
-        livenessCustomization.feedBackHeadStraightMessage = "Keep Your Head Straight";
         livenessCustomization.feedBackBlurFaceMessage = "Blur Detected Over Face";
         livenessCustomization.feedBackGlareFaceMessage = "Glare Detected";
         livenessCustomization.feedBackLowLightMessage = "Low light detected";
@@ -841,7 +845,7 @@ public class OcrResultActivity extends BaseActivity implements FaceCallback {
             livenessCustomization.setGlarePercentage(-1, -1);
         }
 
-        Intent intent = SelfieCameraActivity.getCustomIntent(this, livenessCustomization, "your liveness url");
+        Intent intent = SelfieCameraActivity.getCustomIntent(this, livenessCustomization, "https://your liveness url");
         startActivityForResult(intent, ACCURA_LIVENESS_CAMERA);
     }
 
@@ -856,11 +860,9 @@ public class OcrResultActivity extends BaseActivity implements FaceCallback {
         cameraScreenCustomization.feedbackTextSize = 18;
         cameraScreenCustomization.feedBackframeMessage = "Frame Your Face";
         cameraScreenCustomization.feedBackAwayMessage = "Move Phone Away";
-        cameraScreenCustomization.feedBackOpenEyesMessage = "Keep Your Eyes Open";
         cameraScreenCustomization.feedBackCloserMessage = "Move Phone Closer";
         cameraScreenCustomization.feedBackCenterMessage = "Move Phone Center";
         cameraScreenCustomization.feedBackMultipleFaceMessage = "Multiple Face Detected";
-        cameraScreenCustomization.feedBackHeadStraightMessage = "Keep Your Head Straight";
         cameraScreenCustomization.feedBackBlurFaceMessage = "Blur Detected Over Face";
         cameraScreenCustomization.feedBackGlareFaceMessage = "Glare Detected";
         cameraScreenCustomization.feedBackLowLightMessage = "Low light detected";
@@ -892,9 +894,18 @@ public class OcrResultActivity extends BaseActivity implements FaceCallback {
 
     @Override
     public void onFaceMatch(float score) {
-        tvFaceMatchScore.setText(String.format(getString(R.string.score_formate), score));
+        ly_auth_container.setVisibility(View.VISIBLE);
         tvLivenessScore.setVisibility(View.VISIBLE);
         tvFaceMatchScore.setVisibility(View.VISIBLE);
+        tvFaceMatchScore.setTypeface(Typeface.DEFAULT_BOLD);
+        if(score >= 55.0){
+            tvFaceMatchScore.setText("Pass");
+            tvFaceMatchScore.setTextColor(Color.parseColor("#228B22"));
+        }else{
+            tvFaceMatchScore.setText("Fail");
+            tvFaceMatchScore.setTextColor(Color.parseColor("#d32d38"));
+        }
+
     }
 
     @Override

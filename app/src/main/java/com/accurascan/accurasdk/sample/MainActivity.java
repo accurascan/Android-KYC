@@ -32,10 +32,7 @@ import android.widget.Toast;
 import androidx.activity.OnBackPressedCallback;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AlertDialog;
-import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.app.ActivityCompat;
-import androidx.core.view.WindowCompat;
-import androidx.core.view.WindowInsetsControllerCompat;
 import androidx.core.widget.NestedScrollView;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -55,7 +52,7 @@ import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.List;
 
-public class MainActivity extends AppCompatActivity {
+public class MainActivity extends BaseActivity {
 
     private static final String TAG = MainActivity.class.getSimpleName();
     private ProgressDialog progressBar;
@@ -139,7 +136,6 @@ public class MainActivity extends AppCompatActivity {
 
                         if (!TextUtils.isEmpty(activity.cardParams)) {
                             JSONObject object = new JSONObject(activity.cardParams);
-                            Log.e(TAG, "run: " + object);
                             try {
                                 recogEngine.setBlurPercentage(activity, object.getInt("setBlurPercentage"));
                                 recogEngine.setFaceBlurPercentage(activity, object.getInt("setFaceBlurPercentage"));
@@ -207,8 +203,6 @@ public class MainActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
-        WindowInsetsControllerCompat controller = WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView());
-        controller.setAppearanceLightStatusBars(true);
 
         getOnBackPressedDispatcher().addCallback(this,
                 new OnBackPressedCallback(true) {

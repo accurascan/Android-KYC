@@ -181,7 +181,25 @@
     </style>
 
 
+    <style name="ResultButtonSubLayout21" parent="Widget.AppCompat.TextView">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_gravity">center</item>
+        <item name="android:gravity">center</item>
+        <item name="android:paddingTop">@dimen/_5dp</item>
+        <item name="android:paddingBottom">@dimen/_20dp</item>
+        <item name="android:orientation">horizontal</item>
+    </style>
+
+
     <style name="IconLayout">
+        <item name="android:layout_width">25dp</item>
+        <item name="android:layout_height">25dp</item>
+        <item name="android:layout_gravity">center_vertical</item>
+        <item name="android:layout_marginEnd">5dp</item>
+        <item name="android:tint">@color/black</item>
+    </style>
+    <style name="IconLayout1">
         <item name="android:layout_width">25dp</item>
         <item name="android:layout_height">25dp</item>
         <item name="android:layout_gravity">center_vertical</item>

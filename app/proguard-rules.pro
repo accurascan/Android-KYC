@@ -22,3 +22,11 @@
 
 -dontwarn org.conscrypt.Conscrypt
 -dontwarn org.conscrypt.OpenSSLProvider
+
+# Keep ONNX Runtime classes and native methods safe from obfuscation/shrinking
+-keep class ai.onnxruntime.** { *; }
+-keep interface ai.onnxruntime.** { *; }
+
+-keepclassmembers class ai.onnxruntime.** {
+    *;
+}

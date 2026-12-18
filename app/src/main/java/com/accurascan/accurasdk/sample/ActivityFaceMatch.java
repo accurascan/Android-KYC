@@ -183,11 +183,9 @@ public class ActivityFaceMatch extends BaseActivity implements FaceCallback {
         cameraScreenCustomization.feedbackTextSize = 18;
         cameraScreenCustomization.feedBackframeMessage = "Frame Your Face";
         cameraScreenCustomization.feedBackAwayMessage = "Move Phone Away";
-        cameraScreenCustomization.feedBackOpenEyesMessage = "Keep Your Eyes Open";
         cameraScreenCustomization.feedBackCloserMessage = "Move Phone Closer";
         cameraScreenCustomization.feedBackCenterMessage = "Center Your Face";
         cameraScreenCustomization.feedBackMultipleFaceMessage = "Multiple Face Detected";
-        cameraScreenCustomization.feedBackHeadStraightMessage = "Keep Your Head Straight";
         cameraScreenCustomization.feedBackBlurFaceMessage = "Blur Detected Over Face";
         cameraScreenCustomization.feedBackGlareFaceMessage = "Glare Detected";
         cameraScreenCustomization.feedBackLowLightMessage = "Low light detected";

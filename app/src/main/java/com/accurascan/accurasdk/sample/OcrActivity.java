@@ -4,6 +4,7 @@ import android.app.Dialog;
 import android.content.Intent;
 import android.content.pm.ActivityInfo;
 import android.graphics.Rect;
+import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Message;
@@ -18,8 +19,9 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.Nullable;
-import androidx.core.view.WindowCompat;
-import androidx.core.view.WindowInsetsControllerCompat;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 
 import com.accurascan.accurasdk.sample.adapter.BarCodeFormatListAdapter;
 import com.accurascan.ocr.mrz.CameraView;
@@ -89,9 +91,6 @@ public class OcrActivity extends SensorsActivity implements OcrCallback {
             setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE);
         }
         super.onCreate(savedInstanceState);
-        setTheme(R.style.AppThemeActionBar);
-        WindowInsetsControllerCompat controller = WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView());
-        controller.setAppearanceLightStatusBars(true);
         requestWindowFeature(Window.FEATURE_NO_TITLE); // Hide the window title.
         setContentView(R.layout.ocr_activity);
         AccuraLog.loge(TAG, "Start Camera Activity");
@@ -112,6 +111,14 @@ public class OcrActivity extends SensorsActivity implements OcrCallback {
         AccuraLog.loge(TAG, "Country Id " + countryId);
 
         initCamera();
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM) {
+            ViewCompat.setOnApplyWindowInsetsListener(getWindow().getDecorView(), (v, windowInsets) -> {
+                Insets insets = windowInsets.getInsets(WindowInsetsCompat.Type.statusBars());
+                v.setBackgroundColor(getResources().getColor(R.color.colorPrimary));
+                v.setPadding(0, insets.top, 0, 0);
+                return windowInsets;
+            });
+        }
         if (recogType == RecogType.BARCODE) barcodeFormatDialog();
     }
 
@@ -231,8 +238,8 @@ public class OcrActivity extends SensorsActivity implements OcrCallback {
         //</editor-fold>
 
         if (cameraView != null) {
-            // if dev want to change the position of center box(ex. R.id.border_frame of demo app)
-            // then make sure to set that view using below function
+            // position of center box(ex. R.id.border_frame of demo app)
+            // make sure to set that view using below function
             // make sure before call this function view draw successfully on layout.
             cameraView.setBoxView(borderFrame);
         }

@@ -61,11 +61,11 @@ Below steps to setup AccuraScan's SDK to your project.
     dependencies {
         ...
         // Accura OCR
-        implementation 'com.github.accurascan:AccuraOCR:6.2.5'
+        implementation 'com.github.accurascan:AccuraOCR:6.2.10'
         // Accura Face match
-        implementation 'com.github.accurascan:AccuraFaceMatch:4.0.0'
+        implementation 'com.github.accurascan:AccuraFaceMatch:4.0.4'
         // Accura Liveness
-        implementation 'com.github.accurascan:Liveness-Android:3.7.0'
+        implementation 'com.github.accurascan:Liveness-Android:3.7.2'
     }
 
 #### Step 4: Add files to project assets folder:
@@ -285,6 +285,13 @@ public void onUpdateLayout(int width, int height) {
     lpLeft.height = height;
     viewLeft.setLayoutParams(lpLeft);
     //</editor-fold>
+    
+    if (cameraView != null) {
+       // position of center box(ex. R.id.border_frame of demo app)
+       // make sure to set that view using below function
+       // make sure before call this function view draw successfully on layout.
+       cameraView.setBoxView(borderFrame);
+    }
 }
 
 /**
@@ -479,11 +486,9 @@ protected void onActivityResult(int requestCode, int resultCode, @Nullable Inten
     cameraScreenCustomization.feedbackTextSize = 18;
     cameraScreenCustomization.feedBackframeMessage = "Frame Your Face";
     cameraScreenCustomization.feedBackAwayMessage = "Move Phone Away";
-    cameraScreenCustomization.feedBackOpenEyesMessage = "Keep Your Eyes Open";
     cameraScreenCustomization.feedBackCloserMessage = "Move Phone Closer";
     cameraScreenCustomization.feedBackCenterMessage = "Move Phone Center";
     cameraScreenCustomization.feedBackMultipleFaceMessage = "Multiple Face Detected";
-    cameraScreenCustomization.feedBackHeadStraightMessage = "Keep Your Head Straight";
     cameraScreenCustomization.feedBackBlurFaceMessage = "Blur Detected Over Face";
     cameraScreenCustomization.feedBackGlareFaceMessage = "Glare Detected";
     cameraScreenCustomization.feedBackLowLightMessage = "Low light detected";
@@ -671,11 +676,9 @@ Contact AccuraScan at contact@accurascan.com for Liveness SDK or API
     livenessCustomization.feedbackTextSize = 18;
     livenessCustomization.feedBackframeMessage = "Frame Your Face";
     livenessCustomization.feedBackAwayMessage = "Move Phone Away";
-    livenessCustomization.feedBackOpenEyesMessage = "Keep Your Eyes Open";
     livenessCustomization.feedBackCloserMessage = "Move Phone Closer";
     livenessCustomization.feedBackCenterMessage = "Move Phone Center";
     livenessCustomization.feedBackMultipleFaceMessage = "Multiple Face Detected";
-    livenessCustomization.feedBackHeadStraightMessage = "Keep Your Head Straight";
     livenessCustomization.feedBackBlurFaceMessage = "Blur Detected Over Face";
     livenessCustomization.feedBackGlareFaceMessage = "Glare Detected";
     livenessCustomization.feedBackLowLightMessage = "Low light detected";

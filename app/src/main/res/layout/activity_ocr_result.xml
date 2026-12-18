@@ -6,11 +6,15 @@
     android:layout_height="match_parent"
     android:background="@color/white"
     android:orientation="vertical"
-    android:fitsSystemWindows="true"
     tools:context="com.accurascan.accurasdk.sample.OcrResultActivity">
+    <View
+        android:id="@+id/statusBarView"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:background="@color/colorPrimary" />
 
-    <LinearLayout
-        android:id="@+id/llMain"
+    <RelativeLayout
+        android:id="@+id/rootView"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical">
@@ -74,22 +78,46 @@
                 </LinearLayout>
 
                 <LinearLayout
-                    android:id="@+id/layout_button_auth"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="@dimen/_12dp"
                     android:layout_marginEnd="@dimen/_12dp"
-                    android:orientation="horizontal"
+                    android:orientation="vertical"
                     android:visibility="visible">
 
+
+                    <LinearLayout
+                        android:id="@+id/btn_fm"
+                        style="@style/ResultButtonSubLayout"
+                        android:layout_width="wrap_content"
+                        android:layout_gravity="center"
+                        android:onClick="onCLickFaceMatch">
+
+                        <ImageView
+                            style="@style/IconLayout1"
+                            android:src="@drawable/ic_biometric" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_gravity="center"
+                            android:gravity="center"
+                            android:text="Face Biometrics"
+                            android:textAllCaps="true"
+                            android:textColor="@color/white"
+                            android:textSize="@dimen/result_title_text" />
+
+                    </LinearLayout>
+                    <LinearLayout
+                        android:id="@+id/layout_button_auth"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
                     <LinearLayout
                         android:id="@+id/llLiveness"
                         style="@style/ResultButtonLayout">
 
                         <LinearLayout
-                            android:id="@+id/btn_liveness"
-                            style="@style/ResultButtonSubLayout"
-                            android:onClick="onCLickFaceMatch">
+                            style="@style/ResultButtonSubLayout21">
 
                             <ImageView
                                 style="@style/IconLayout"
@@ -102,15 +130,24 @@
                                 android:gravity="center"
                                 android:text="@string/liveness"
                                 android:textAllCaps="true"
-                                android:textColor="@color/white"
+                                android:textStyle="bold"
+                                android:textColor="@color/darkGray"
                                 android:textSize="@dimen/result_title_text" />
 
                         </LinearLayout>
 
+                        <ImageView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="-30dp"
+                            android:src="@drawable/im_underline" />
+
                         <TextView
                             android:id="@+id/tvLivenessScore"
                             style="@style/ScoreText"
-                            android:text="0 %" />
+                            android:text="0 %"
+                            android:textColor="#d32d38"
+                            />
                     </LinearLayout>
 
                     <LinearLayout
@@ -118,9 +155,7 @@
                         style="@style/ResultButtonLayout">
 
                         <LinearLayout
-                            android:id="@+id/btn_fm"
-                            style="@style/ResultButtonSubLayout"
-                            android:onClick="onCLickFaceMatch">
+                            style="@style/ResultButtonSubLayout21">
 
                             <ImageView
                                 style="@style/IconLayout"
@@ -133,15 +168,25 @@
                                 android:gravity="center"
                                 android:text="@string/face_match"
                                 android:textAllCaps="true"
-                                android:textColor="@color/white"
+                                android:ellipsize="start"
+                                android:textStyle="bold"
+                                android:textColor="@color/darkGray"
                                 android:textSize="@dimen/result_title_text" />
 
                         </LinearLayout>
+                        <ImageView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="-30dp"
+                            android:src="@drawable/im_underline" />
 
                         <TextView
                             android:id="@+id/tvFaceMatchScore"
                             style="@style/ScoreText"
-                            android:text="0 %" />
+                            android:text="0 %"
+                            android:textColor="#d32d38"
+                            />
+                    </LinearLayout>
                     </LinearLayout>
 
                 </LinearLayout>
@@ -507,5 +552,5 @@
             </LinearLayout>
         </ScrollView>
 
-    </LinearLayout>
+    </RelativeLayout>
 </RelativeLayout>
